@@ -1,0 +1,443 @@
+{
+  "tool": "triagex",
+  "version": "0.1.0",
+  "generated_at": "2026-11-28T14:02:11Z",
+  "host": {
+    "hostname": "web-01",
+    "os": "Ubuntu 24.04.5 LTS",
+    "kernel": "6.8.0-51-generic",
+    "uptime_secs": 1296000,
+    "cpu_cores": 2
+  },
+  "since": "24h",
+  "readings": [
+    "load 1.84 1.62 1.20 on 2 cores",
+    "memory 3.1 GiB available of 7.8 GiB",
+    "swap 0 B of 2.0 GiB used",
+    "disk / 87.4% used, 31.6 GiB free of 251.0 GiB",
+    "docker: 4 containers (1 restarting)",
+    "redis 127.0.0.1:6379: 212 MiB used",
+    "nginx: config ok, 3 processes",
+    "processes: 214 total, 0 zombies"
+  ],
+  "meters": [
+    {
+      "label": "LOAD",
+      "percent": 46.0,
+      "value": "0.81/core",
+      "detail": "load 1.84 1.62 1.20",
+      "severity": null
+    },
+    {
+      "label": "MEMORY",
+      "percent": 60.3,
+      "value": "60.3%",
+      "detail": "3.1 GiB free of 7.8 GiB",
+      "severity": null
+    },
+    {
+      "label": "SWAP",
+      "percent": 0.0,
+      "value": "0.0%",
+      "detail": "0 B used of 2.0 GiB",
+      "severity": null
+    },
+    {
+      "label": "DISK /",
+      "percent": 87.4,
+      "value": "87.4%",
+      "detail": "31.6 GiB free of 251.0 GiB, inodes 4.1%",
+      "severity": "warning"
+    }
+  ],
+  "failed_units": [
+    "certbot.service"
+  ],
+  "docker": {
+    "socket": "/var/run/docker.sock",
+    "containers": [
+      {
+        "id": "a1b2c3d4e5f6",
+        "name": "api",
+        "image": "registry.local/api:1.9.2",
+        "state": "running",
+        "status": "Up 3 days (healthy)",
+        "health": "healthy",
+        "restart_count": 0,
+        "exit_code": null,
+        "oom_killed": false,
+        "memory_limit": 1073741824
+      },
+      {
+        "id": "b2c3d4e5f6a1",
+        "name": "worker",
+        "image": "registry.local/worker:1.9.2",
+        "state": "restarting",
+        "status": "Restarting (137) 12 seconds ago",
+        "health": null,
+        "restart_count": 14,
+        "exit_code": 137,
+        "oom_killed": true,
+        "memory_limit": 536870912
+      },
+      {
+        "id": "c3d4e5f6a1b2",
+        "name": "redis",
+        "image": "redis:7.4",
+        "state": "running",
+        "status": "Up 12 days",
+        "health": null,
+        "restart_count": 0,
+        "exit_code": null,
+        "oom_killed": false,
+        "memory_limit": 0
+      },
+      {
+        "id": "d4e5f6a1b2c3",
+        "name": "web",
+        "image": "nginx:1.27",
+        "state": "running",
+        "status": "Up 12 days (unhealthy)",
+        "health": "unhealthy",
+        "restart_count": 1,
+        "exit_code": null,
+        "oom_killed": false,
+        "memory_limit": 0
+      }
+    ]
+  },
+  "redis": {
+    "addr": "127.0.0.1:6379",
+    "version": "7.4.1",
+    "role": "master",
+    "uptime_secs": 1036800,
+    "connected_clients": 23,
+    "max_clients": 10000,
+    "used_memory": 222298112,
+    "max_memory": 268435456,
+    "rss": 251658240,
+    "fragmentation_ratio": 1.13,
+    "evicted_keys": 0,
+    "rejected_connections": 0,
+    "keys": 48211,
+    "rdb_save_ok": true,
+    "aof_write_ok": null,
+    "master_link_up": null,
+    "ping_ms": 0.4
+  },
+  "nginx": {
+    "binary": "/usr/sbin/nginx",
+    "version": "1.24.0",
+    "processes": 3,
+    "config": {
+      "state": "passed",
+      "syntax_ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    "status": {
+      "active": 42,
+      "accepts": 918220,
+      "handled": 918220,
+      "requests": 1204451,
+      "reading": 0,
+      "writing": 3,
+      "waiting": 39
+    },
+    "status_url": "http://127.0.0.1/nginx_status"
+  },
+  "processes": {
+    "total": 214,
+    "running": 2,
+    "sleeping": 211,
+    "zombies": 0,
+    "stuck": [],
+    "sample_ms": 412,
+    "partial_view": false,
+    "top_cpu": [
+      {
+        "pid": 2210,
+        "name": "node",
+        "user": "app",
+        "state": "R",
+        "cpu_pct": 71.4,
+        "rss_bytes": 612368384,
+        "mem_pct": 7.6,
+        "threads": 11
+      },
+      {
+        "pid": 981,
+        "name": "postgres",
+        "user": "postgres",
+        "state": "S",
+        "cpu_pct": 18.2,
+        "rss_bytes": 402653184,
+        "mem_pct": 5.0,
+        "threads": 1
+      },
+      {
+        "pid": 1544,
+        "name": "redis-server",
+        "user": "redis",
+        "state": "S",
+        "cpu_pct": 6.1,
+        "rss_bytes": 222298112,
+        "mem_pct": 2.7,
+        "threads": 4
+      }
+    ],
+    "top_mem": [
+      {
+        "pid": 2210,
+        "name": "node",
+        "user": "app",
+        "state": "R",
+        "cpu_pct": 71.4,
+        "rss_bytes": 612368384,
+        "mem_pct": 7.6,
+        "threads": 11
+      },
+      {
+        "pid": 981,
+        "name": "postgres",
+        "user": "postgres",
+        "state": "S",
+        "cpu_pct": 18.2,
+        "rss_bytes": 402653184,
+        "mem_pct": 5.0,
+        "threads": 1
+      },
+      {
+        "pid": 1544,
+        "name": "redis-server",
+        "user": "redis",
+        "state": "S",
+        "cpu_pct": 6.1,
+        "rss_bytes": 222298112,
+        "mem_pct": 2.7,
+        "threads": 4
+      }
+    ]
+  },
+  "integrity": {
+    "name": "web",
+    "created_at": "2026-11-20T09:00:00Z",
+    "hostname": "web-01",
+    "roots": [
+      "/etc/ssh",
+      "/etc/cron.d"
+    ],
+    "baseline_entries": 58,
+    "checked": 58,
+    "digest_ok": true,
+    "digest": "9f2c0a5e",
+    "expected_digest_ok": null,
+    "added": [
+      "/etc/cron.d/backup-tmp"
+    ],
+    "deleted": [],
+    "modified": [
+      "/etc/ssh/sshd_config"
+    ],
+    "permissions": [
+      {
+        "path": "/etc/cron.d/backup",
+        "old_mode": 420,
+        "new_mode": 438,
+        "old_owner": [
+          0,
+          0
+        ],
+        "new_owner": [
+          0,
+          0
+        ]
+      }
+    ],
+    "type_changed": [],
+    "unreadable": [
+      {
+        "path": "/etc/ssh/ssh_host_ed25519_key",
+        "reason": "permission denied"
+      }
+    ],
+    "findings": [
+      {
+        "id": "integrity.sensitive",
+        "severity": "critical",
+        "title": "A sensitive file changed: /etc/ssh/sshd_config",
+        "evidence": "Content differs from the baseline taken 2026-11-20.",
+        "next_step": "Compare with your config management or backup, and check who edited it: sudo last -n 20.",
+        "source": "integrity"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "integrity.sensitive",
+      "severity": "critical",
+      "title": "A sensitive file changed: /etc/ssh/sshd_config",
+      "evidence": "Content differs from the baseline taken 2026-11-20.",
+      "next_step": "Compare with your config management or backup, and check who edited it: sudo last -n 20.",
+      "source": "integrity"
+    },
+    {
+      "id": "docker.oom:worker",
+      "severity": "warning",
+      "title": "Container worker was killed for running out of memory",
+      "evidence": "Exit code 137 with a 512 MiB memory limit; restarted 14 times.",
+      "next_step": "Check usage with: docker stats worker. Raise the limit or look for a leak.",
+      "source": "docker"
+    },
+    {
+      "id": "disk.usage:/",
+      "severity": "warning",
+      "title": "Disk space is running low on /",
+      "evidence": "87.4% used; 31.6 GiB free of 251.0 GiB (ext4).",
+      "next_step": "See what is taking space with: du -xh / --max-depth=1 2>/dev/null | sort -h | tail -n 10. If df reports much more used than du explains, a deleted file may still be held open by a process: check with `sudo lsof +L1`.",
+      "source": "system"
+    },
+    {
+      "id": "log.ssh.failed-passwords",
+      "severity": "warning",
+      "title": "Many failed SSH password logins",
+      "evidence": "420 failed password attempts from 45.235.x.x and 17 other addresses in the last 24h.",
+      "next_step": "Check: sudo grep 'Failed password' /var/log/auth.log | tail. Consider key-only auth and fail2ban.",
+      "source": "logs"
+    },
+    {
+      "id": "systemd.failed:certbot.service",
+      "severity": "warning",
+      "title": "A systemd unit has failed: certbot.service",
+      "evidence": "certbot.service is in a failed state.",
+      "next_step": "Run: systemctl status certbot.service and journalctl -u certbot.service -n 50.",
+      "source": "system"
+    },
+    {
+      "id": "docker.health:web",
+      "severity": "warning",
+      "title": "Container web is failing its health check",
+      "evidence": "Health status: unhealthy.",
+      "next_step": "Check: docker inspect --format '{{json .State.Health}}' web.",
+      "source": "docker"
+    }
+  ],
+  "log_sources": [
+    "journald",
+    "/var/log/auth.log",
+    "/var/log/nginx/error.log"
+  ],
+  "log_lines_scanned": 182340,
+  "log_groups_total": 37,
+  "log_groups": [
+    {
+      "id": "sshd:3f9a1c",
+      "program": "sshd",
+      "pattern": "Failed password for <user> from <ip> port <num> ssh2",
+      "count": 420,
+      "first_seen": "2026-11-27T15:10:02Z",
+      "last_seen": "2026-11-28T13:58:40Z",
+      "sample": "Failed password for root from 45.235.x.x port 51522 ssh2",
+      "timeline": [
+        2,
+        1,
+        0,
+        3,
+        1,
+        2,
+        30,
+        41,
+        38,
+        29,
+        22,
+        18,
+        9,
+        4,
+        6,
+        12,
+        31,
+        44,
+        39,
+        27,
+        19,
+        13,
+        8,
+        5
+      ]
+    },
+    {
+      "id": "nginx:7bd20e",
+      "program": "nginx",
+      "pattern": "upstream timed out (110: Connection timed out) while reading response header from upstream",
+      "count": 96,
+      "first_seen": "2026-11-28T09:44:10Z",
+      "last_seen": "2026-11-28T13:51:07Z",
+      "sample": "upstream timed out (110: Connection timed out) while reading response header from upstream, upstream: \"http://127.0.0.1:3000/\"",
+      "timeline": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        9,
+        12,
+        7,
+        6,
+        8,
+        11,
+        9,
+        5,
+        3,
+        6,
+        4,
+        3,
+        5,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "kernel:0c4e88",
+      "program": "kernel",
+      "pattern": "Memory cgroup out of memory: Killed process <num> (node)",
+      "count": 14,
+      "first_seen": "2026-11-28T10:02:33Z",
+      "last_seen": "2026-11-28T13:49:19Z",
+      "sample": "Memory cgroup out of memory: Killed process 8123 (node) total-vm:1503232kB",
+      "timeline": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "skipped": [
+    "nginx: error log not read (needs root)",
+    "redis: AOF status not available"
+  ]
+}
