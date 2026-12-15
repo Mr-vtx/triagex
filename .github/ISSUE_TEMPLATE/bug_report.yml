@@ -1,0 +1,60 @@
+name: Bug report
+description: Something in triagex is wrong, crashes, or hangs
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Real server output can contain hostnames, IPs, usernames and paths.
+        Generate it with `triagex --anonymize`, and still read it before you paste it here.
+        Security problems: do not file them here, see the security policy.
+  - type: input
+    id: version
+    attributes:
+      label: triagex version
+      description: Output of `triagex --version`
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: OS, kernel and CPU
+      placeholder: "Ubuntu 24.04, 6.8, x86_64"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install it?
+      options:
+        - install.sh
+        - Built from source
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command you ran
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Include the exit code. Paste anonymized output.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else
+      description: Docker, Redis, nginx or systemd present? Network filesystems? Running with sudo?

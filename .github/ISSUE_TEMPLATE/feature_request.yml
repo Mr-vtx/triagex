@@ -1,0 +1,47 @@
+name: Feature request
+description: Suggest a new check, command or dashboard improvement
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Triagex is read-only, makes no outbound network calls, and shows evidence rather than claiming root causes.
+        Ideas that need to change the system, phone home, or guess a cause are out of scope.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like triagex to do?
+      description: For a new check, say what evidence it shows and what next command it suggests.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Dashboard
+        - Collector or check
+        - CLI or terminal UI
+        - Docs
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Fits the rules
+      options:
+        - label: It is read-only and sends nothing off the machine
+          required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contributing
+      options:
+        - label: I would like to build this myself
